@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KakaoBank UI Design - HCI Team Project</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    background: #FEE500;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 80px 20px 40px;
+  }
+  .logo-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .logo-icon {
+    width: 56px;
+    height: 56px;
+    background: #1a1a1a;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FEE500;
+    font-size: 28px;
+    font-weight: 900;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .hero h1 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: #1a1a1a;
+  }
+  .hero p {
+    font-size: 20px;
+    color: rgba(0,0,0,0.6);
+    margin-top: 12px;
+    font-weight: 500;
+  }
+  .team-badge {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 8px 24px;
+    background: rgba(0,0,0,0.08);
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(0,0,0,0.5);
+  }
+
+  /* Cards Grid */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px;
+    max-width: 1120px;
+    width: 100%;
+    padding: 20px 40px 80px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.15);
+  }
+
+  .card-preview {
+    height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .card-info {
+    padding: 24px 28px;
+    border-top: 1px solid #f0f0f0;
+  }
+  .card-info h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .card-info p {
+    font-size: 14px;
+    color: #888;
+    line-height: 1.5;
+  }
+  .card-tag {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 4px 12px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #666;
+  }
+
+  /* Mini phone preview */
+  .mini-phone {
+    width: 220px;
+    height: 440px;
+    background: #1a1a1a;
+    border-radius: 28px;
+    padding: 8px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+  }
+  .mini-phone-screen {
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Preview: Home */
+  .preview-home .mini-status { display:flex; justify-content:space-between; padding:8px 14px 4px; font-size:9px; font-weight:600; }
+  .preview-home .mini-header { display:flex; align-items:center; gap:6px; padding:8px 14px; }
+  .preview-home .mini-header .name { font-size:14px; font-weight:800; }
+  .preview-home .mini-tab { background:#f0f0f0; border:none; border-radius:8px; padding:3px 8px; font-size:8px; font-weight:600; }
+  .preview-home .mini-card { margin:3px 10px; border-radius:10px; padding:10px 12px; }
+  .preview-home .mc-name { font-size:8px; font-weight:500; }
+  .preview-home .mc-balance { font-size:14px; font-weight:800; margin-top:4px; }
+  .preview-home .mc-yellow { background:linear-gradient(135deg,#FEE500,#FFD700); }
+  .preview-home .mc-purple { background:linear-gradient(135deg,#8B8FAE,#6B6F8E); color:#fff; }
+  .preview-home .mc-mint { background:linear-gradient(135deg,#B8E6D0,#8DD4B8); }
+  .preview-home .mc-blue { background:linear-gradient(135deg,#2B4C8C,#1a3366); color:#fff; }
+
+  /* Preview: Detail */
+  .preview-detail .mini-topnav { display:flex; justify-content:space-between; padding:8px 14px; font-size:10px; font-weight:700; }
+  .preview-detail .mini-bal { text-align:center; padding:12px; }
+  .preview-detail .mini-acct { font-size:8px; color:#888; }
+  .preview-detail .mini-amount { font-size:22px; font-weight:800; margin-top:4px; }
+  .preview-detail .mini-tx { display:flex; justify-content:space-between; padding:8px 14px; border-bottom:1px solid #f5f5f5; font-size:9px; }
+  .preview-detail .tx-name { font-weight:600; }
+  .preview-detail .tx-amt { font-weight:700; }
+
+  /* Preview: Cover */
+  .card-preview.cover-bg {
+    background: #FEE500;
+  }
+  .cover-content {
+    text-align: left;
+    padding: 30px;
+  }
+  .cover-content .cover-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .cover-content .cover-logo .icon {
+    width: 28px;
+    height: 28px;
+    background: #1a1a1a;
+    border-radius: 6px;
+    color: #FEE500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 900;
+    font-family: 'DM Sans';
+  }
+  .cover-content h2 {
+    font-family: 'DM Sans';
+    font-size: 36px;
+    font-weight: 900;
+  }
+  .cover-content .sub {
+    font-size: 14px;
+    color: rgba(0,0,0,0.6);
+    margin-top: 4px;
+  }
+  .cover-phones {
+    display: flex;
+    gap: -10px;
+    margin-top: 20px;
+    justify-content: center;
+  }
+  .cover-mini-phone {
+    width: 100px;
+    height: 200px;
+    background: #1a1a1a;
+    border-radius: 14px;
+    padding: 4px;
+  }
+  .cover-mini-phone .screen {
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    color: #999;
+    font-weight: 600;
+  }
+  .cover-mini-phone.tilted-left { transform: rotate(-5deg); }
+  .cover-mini-phone.tilted-right { transform: rotate(5deg) translateX(-20px); }
+
+  /* Footer */
+  footer {
+    padding: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: rgba(0,0,0,0.35);
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="logo-row">
+      <div class="logo-icon">B</div>
+      <h1>Kakao Bank</h1>
+    </div>
+    <p>모바일 앱 뱅킹 &middot; 계좌 등록 및 송금 UI 디자인</p>
+    <div class="team-badge">HCI Team Project &middot; 승우와 아이들</div>
+  </div>
+
+  <!-- Cards -->
+  <div class="cards">
+
+    <!-- Card 1: Home -->
+    <a class="card" href="kakaobank-home.html">
+      <div class="card-preview">
+        <div class="mini-phone">
+          <div class="mini-phone-screen preview-home">
+            <div class="mini-status"><span>3:22</span><span>LTE</span></div>
+            <div class="mini-header">
+              <span class="name">볼디</span>
+              <button class="mini-tab">내 계좌</button>
+            </div>
+            <div class="mini-card mc-yellow">
+              <div class="mc-name">경조사 &#9733;</div>
+              <div class="mc-balance">87원</div>
+            </div>
+            <div class="mini-card mc-purple">
+              <div class="mc-name">최&민 미래 적금</div>
+              <div class="mc-balance">126,006원</div>
+            </div>
+            <div class="mini-card mc-mint">
+              <div class="mc-name">생활비 통장</div>
+              <div class="mc-balance">275,560원</div>
+            </div>
+            <div class="mini-card mc-blue">
+              <div class="mc-name">보통예금</div>
+              <div class="mc-balance">2원</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-info">
+        <h3>홈 화면</h3>
+        <p>내 계좌 목록, 잔액 확인, 카드/이체 바로가기</p>
+        <span class="card-tag">Account List</span>
+      </div>
+    </a>
+
+    <!-- Card 2: Detail -->
+    <a class="card" href="kakaobank-detail.html">
+      <div class="card-preview">
+        <div class="mini-phone">
+          <div class="mini-phone-screen preview-detail">
+            <div class="mini-status" style="display:flex;justify-content:space-between;padding:8px 14px 4px;font-size:9px;font-weight:600;">
+              <span>10:57</span><span></span>
+            </div>
+            <div class="mini-topnav">
+              <span>&lt;</span>
+              <span>생활비 통장</span>
+              <span>&#x2699;</span>
+            </div>
+            <div class="mini-bal">
+              <div class="mini-acct">3333-33-3333333</div>
+              <div class="mini-amount">275,560원</div>
+            </div>
+            <div class="mini-tx"><div><span class="tx-name">홍길동</span></div><span class="tx-amt">-23,760원</span></div>
+            <div class="mini-tx"><div><span class="tx-name">홍길동</span></div><span class="tx-amt">-17,600원</span></div>
+            <div class="mini-tx"><div><span class="tx-name">네이버페이결제</span></div><span class="tx-amt">-4,900원</span></div>
+            <div class="mini-tx"><div><span class="tx-name">캐시백지급</span></div><span class="tx-amt" style="color:#2196f3;">+117원</span></div>
+            <div class="mini-tx"><div><span class="tx-name">입출금</span></div><span class="tx-amt" style="color:#2196f3;">+300,000원</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card-info">
+        <h3>통장 상세</h3>
+        <p>생활비 통장 잔액 및 거래내역 조회</p>
+        <span class="card-tag">Transaction History</span>
+      </div>
+    </a>
+
+    <!-- Card 3: Cover Slide -->
+    <a class="card" href="kakaobank-cover.html">
+      <div class="card-preview cover-bg">
+        <div>
+          <div class="cover-content">
+            <div class="cover-logo">
+              <div class="icon">B</div>
+              <span style="font-family:'DM Sans';font-size:24px;font-weight:900;">Kakao Bank</span>
+            </div>
+            <div class="sub">모바일 앱 뱅킹 &middot; 계좌 등록 및 송금</div>
+            <div class="cover-phones">
+              <div class="cover-mini-phone tilted-left"><div class="screen">Home</div></div>
+              <div class="cover-mini-phone tilted-right"><div class="screen">Detail</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-info">
+        <h3>발표자료 커버</h3>
+        <p>HCI 팀 프로젝트 발표 슬라이드 표지</p>
+        <span class="card-tag">Presentation Cover</span>
+      </div>
+    </a>
+
+  </div>
+
+  <footer>
+    26-1 UOU Human Computer Interaction Class &middot; Team 01
+  </footer>
+
+</body>
+</html>

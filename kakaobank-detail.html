@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KakaoBank - Account Detail</title>
+<style>
+  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    background: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .back-to-main {
+    position: fixed;
+    top: 24px;
+    left: 24px;
+    background: #FEE500;
+    color: #1a1a1a;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Pretendard', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-decoration: none;
+    z-index: 100;
+  }
+  .back-to-main:hover { background: #FFD700; }
+
+  .phone-frame {
+    width: 393px;
+    height: 852px;
+    background: #fff;
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Status Bar */
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 28px 8px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  /* Top Nav */
+  .top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 20px 16px;
+  }
+  .back-btn {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: #333;
+    padding: 4px;
+  }
+  .top-nav .title {
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .top-nav-right {
+    display: flex;
+    gap: 16px;
+  }
+  .top-nav-right button {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: #666;
+  }
+
+  /* Balance Section */
+  .balance-section {
+    text-align: center;
+    padding: 20px 24px 28px;
+  }
+  .account-number {
+    font-size: 14px;
+    color: #888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .account-number .badge {
+    background: #e8f5e9;
+    color: #4caf50;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+  .balance-amount {
+    font-size: 36px;
+    font-weight: 800;
+    margin-top: 8px;
+    color: #1a1a1a;
+  }
+  .spending-rule {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 14px;
+    padding: 10px 20px;
+    background: #f5f5f5;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #555;
+    border: none;
+    cursor: pointer;
+  }
+
+  /* Filter Bar */
+  .filter-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    border-top: 1px solid #f0f0f0;
+  }
+  .search-icon {
+    font-size: 18px;
+    color: #999;
+    cursor: pointer;
+  }
+  .filter-options {
+    display: flex;
+    gap: 8px;
+    font-size: 13px;
+    color: #888;
+  }
+  .filter-options select {
+    border: none;
+    background: none;
+    font-size: 13px;
+    color: #888;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  /* Transaction List */
+  .transaction-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 24px;
+  }
+  .transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 16px 0;
+    border-bottom: 1px solid #f5f5f5;
+  }
+  .tx-left {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .tx-date {
+    font-size: 13px;
+    color: #bbb;
+    min-width: 36px;
+    padding-top: 2px;
+  }
+  .tx-info .tx-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+  .tx-info .tx-category {
+    font-size: 12px;
+    color: #bbb;
+    margin-top: 3px;
+  }
+  .tx-right {
+    text-align: right;
+  }
+  .tx-amount {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .tx-amount.negative { color: #1a1a1a; }
+  .tx-amount.positive { color: #2196f3; }
+  .tx-balance {
+    font-size: 12px;
+    color: #bbb;
+    margin-top: 3px;
+  }
+
+  /* Floating Button */
+  .fab-transfer {
+    position: absolute;
+    bottom: 100px;
+    right: 36px;
+    width: 56px;
+    height: 56px;
+    background: #FEE500;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(254,229,0,0.4);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+
+  /* Bottom safe area */
+  .bottom-space {
+    height: 34px;
+    background: #fff;
+  }
+</style>
+</head>
+<body>
+
+<a href="index.html" class="back-to-main">&larr; 목록으로</a>
+<div class="phone-frame" style="position: relative;">
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <span>10:57</span>
+    <div style="display:flex; gap:6px; font-size:13px;">
+      <span>&#x1F4F6;</span>
+      <span>&#x1F50B;</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <div class="top-nav">
+    <button class="back-btn">&lt;</button>
+    <span class="title">생활비 통장</span>
+    <div class="top-nav-right">
+      <button>&#x1F504;</button>
+      <button>&#x2699;</button>
+    </div>
+  </div>
+
+  <!-- Balance Section -->
+  <div class="balance-section">
+    <div class="account-number">
+      3333-33-3333333
+      <span class="badge">입출금통장</span>
+    </div>
+    <div class="balance-amount">275,560원</div>
+    <button class="spending-rule">회비규칙 설정 &gt;</button>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <span class="search-icon">&#x1F50D;</span>
+    <div class="filter-options">
+      <select>
+        <option>1개월</option>
+        <option>3개월</option>
+        <option>6개월</option>
+      </select>
+      <span>&#xB7;</span>
+      <select>
+        <option>전체</option>
+        <option>입금</option>
+        <option>출금</option>
+      </select>
+      <span>&#xB7;</span>
+      <select>
+        <option>최신순</option>
+        <option>과거순</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Transaction List -->
+  <div class="transaction-list">
+    <div class="transaction-item">
+      <div class="tx-left">
+        <span class="tx-date">12.18</span>
+        <div class="tx-info">
+          <div class="tx-name">홍길동</div>
+          <div class="tx-category">유산균</div>
+        </div>
+      </div>
+      <div class="tx-right">
+        <div class="tx-amount negative">-23,760원</div>
+        <div class="tx-balance">275,560원</div>
+      </div>
+    </div>
+
+    <div class="transaction-item">
+      <div class="tx-left">
+        <span class="tx-date">12.18</span>
+        <div class="tx-info">
+          <div class="tx-name">홍길동</div>
+          <div class="tx-category">치킨</div>
+        </div>
+      </div>
+      <div class="tx-right">
+        <div class="tx-amount negative">-17,600원</div>
+        <div class="tx-balance">299,320원</div>
+      </div>
+    </div>
+
+    <div class="transaction-item">
+      <div class="tx-left">
+        <span class="tx-date">12.14</span>
+        <div class="tx-info">
+          <div class="tx-name">네이버페이결제</div>
+          <div class="tx-category">#자동이체</div>
+        </div>
+      </div>
+      <div class="tx-right">
+        <div class="tx-amount negative">-4,900원</div>
+        <div class="tx-balance">316,920원</div>
+      </div>
+    </div>
+
+    <div class="transaction-item">
+      <div class="tx-left">
+        <span class="tx-date">12.11</span>
+        <div class="tx-info">
+          <div class="tx-name">카카오뱅크 캐시백지급</div>
+        </div>
+      </div>
+      <div class="tx-right">
+        <div class="tx-amount positive">+117원</div>
+        <div class="tx-balance">321,820원</div>
+      </div>
+    </div>
+
+    <div class="transaction-item">
+      <div class="tx-left">
+        <span class="tx-date">12.10</span>
+        <div class="tx-info">
+          <div class="tx-name">입출금</div>
+          <div class="tx-category">월급</div>
+        </div>
+      </div>
+      <div class="tx-right">
+        <div class="tx-amount positive">+300,000원</div>
+        <div class="tx-balance">321,703원</div>
+      </div>
+    </div>
+
+    <div class="transaction-item">
+      <div class="tx-left">
+        <span class="tx-date">12.08</span>
+        <div class="tx-info">
+          <div class="tx-name">배달의민족</div>
+          <div class="tx-category">식비</div>
+        </div>
+      </div>
+      <div class="tx-right">
+        <div class="tx-amount negative">-15,800원</div>
+        <div class="tx-balance">21,703원</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transfer FAB -->
+  <button class="fab-transfer">이체</button>
+
+  <div class="bottom-space"></div>
+</div>
+
+</body>
+</html>
